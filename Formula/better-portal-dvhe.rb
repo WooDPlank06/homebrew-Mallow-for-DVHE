@@ -2,9 +2,9 @@
 class BetterPortalDvhe < Formula
   desc "Personal reskin of the my.devinci.fr student portal (browser extension)"
   homepage "https://github.com/WooDPlank06/better-portal-dvhe"
-  url "https://github.com/WooDPlank06/better-portal-dvhe/releases/download/v1.65.2/Better-Portal-DVHE-Alpha.zip"
-  version "1.65.2"
-  sha256 "7e00386efee8d2ead21f92288168578bd29d15e2cefa52d2a936249321a1c050"
+  url "https://github.com/WooDPlank06/better-portal-dvhe/releases/download/v1.65.3/Better-Portal-DVHE-Alpha.zip"
+  version "1.65.3"
+  sha256 "4397e7f42cd1c591fcb64c440d65443a369fc9150677b0f40691243509ccd736"
 
   # Only official builds are installed: each browser build inside the zip is signed with the developer's key.
   PUBLIC_KEY = <<~PEM
@@ -63,7 +63,8 @@ class BetterPortalDvhe < Formula
         better-portal-dvhe update        Get the newest version from Homebrew and put it in your folder.
         better-portal-dvhe sync          Put the version Homebrew has into your folder (after a manual brew upgrade).
         better-portal-dvhe autoupdate on|off
-                                         Update by itself every day (and when you log in).
+                                         Update by itself once a week (Monday morning).
+                                         'update' still gets a new version any time.
         better-portal-dvhe status        Show the folder, the versions, and whether automatic updates are on.
       EOF
       }
@@ -126,7 +127,7 @@ class BetterPortalDvhe < Formula
         case "${1:-}" in
           on)
             [ -n "$TARGET" ] || die "run 'better-portal-dvhe setup' first."
-            if [ "$(uname)" != Darwin ]; then say "Add this line with 'crontab -e' to update every day at 9:00:"; say "0 9 * * * $SELF update >/dev/null 2>&1"; return; fi
+            if [ "$(uname)" != Darwin ]; then say "Add this line with 'crontab -e' to update every Monday at 9:07:"; say "7 9 * * 1 $SELF update >/dev/null 2>&1"; return; fi
             mkdir -p "$HOME/Library/LaunchAgents" "$DATA"
             cat > "$PLIST" <<EOF
       <?xml version="1.0" encoding="UTF-8"?>
@@ -135,12 +136,11 @@ class BetterPortalDvhe < Formula
         <key>Label</key><string>fr.betterportaldvhe.update</string>
         <key>ProgramArguments</key><array><string>$SELF</string><string>update</string></array>
         <key>EnvironmentVariables</key><dict><key>PATH</key><string>$(dirname "$BREW"):/usr/bin:/bin:/usr/sbin:/sbin</string><key>HOMEBREW_NO_AUTO_UPDATE</key><string>1</string></dict>
-        <key>StartCalendarInterval</key><dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>7</integer></dict>
-        <key>RunAtLoad</key><true/>
+        <key>StartCalendarInterval</key><dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>7</integer></dict>
         <key>StandardOutPath</key><string>$DATA/update.log</string><key>StandardErrorPath</key><string>$DATA/update.log</string>
       </dict></plist>
       EOF
-            launchctl unload "$PLIST" 2>/dev/null; launchctl load "$PLIST" && say "Automatic updates are on: every day at 9:07, and when you log in. Log: $DATA/update.log" ;;
+            launchctl unload "$PLIST" 2>/dev/null; launchctl load "$PLIST" && say "Automatic updates are on: every Monday at 9:07 (or as soon as the Mac wakes up after that). For a new version sooner: better-portal-dvhe update. Log: $DATA/update.log" ;;
           off)
             if [ -f "$PLIST" ]; then launchctl unload "$PLIST" 2>/dev/null; rm -f "$PLIST"; fi; say "Automatic updates are off." ;;
           *) die "say 'on' or 'off'." ;;

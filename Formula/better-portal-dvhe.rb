@@ -2,9 +2,9 @@
 class BetterPortalDvhe < Formula
   desc "Personal reskin of the my.devinci.fr student portal (browser extension)"
   homepage "https://github.com/WooDPlank06/better-portal-dvhe"
-  url "https://github.com/WooDPlank06/better-portal-dvhe/releases/download/v1.65.9/Better-Portal-DVHE-Alpha.zip"
-  version "1.65.9"
-  sha256 "aecee3e57a8bc0f0480ad3228f9aab138c9f17b8aedbb4fd6dbca055cea80676"
+  url "https://github.com/WooDPlank06/better-portal-dvhe/releases/download/v1.65.10/Better-Portal-DVHE-Alpha.zip"
+  version "1.65.10"
+  sha256 "f67fb147fc9e851d4aefb7a86c67001505c30a38062ad1fa0fa44f90c1d34a24"
 
   # Only official builds are installed: each browser build inside the zip is signed with the developer's key.
   PUBLIC_KEY = <<~PEM

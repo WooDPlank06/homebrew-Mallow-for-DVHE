@@ -1,4 +1,4 @@
-# Homebrew tap for Better Portal DVHE
+# Homebrew tap for Mallow for DVHE
 
 ```bash
 brew install WooDPlank06/better-portal/better-portal-dvhe

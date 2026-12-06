@@ -2,9 +2,9 @@
 class BetterPortalDvhe < Formula
   desc "Personal reskin of the my.devinci.fr student portal (browser extension)"
   homepage "https://github.com/WooDPlank06/better-portal-dvhe"
-  url "https://github.com/WooDPlank06/better-portal-dvhe/releases/download/v1.66.0/Better-Portal-DVHE-Alpha.zip"
-  version "1.66.0"
-  sha256 "0d11b41d406f9afe76a8890acb25aba4360d815f2d4cedb7736a19a812f0f9e3"
+  url "https://github.com/WooDPlank06/better-portal-dvhe/releases/download/v2.0.0/Mallow-for-DVHE.zip"
+  version "2.0.0"
+  sha256 "1d321ec03786c15a0fc46120b58bfb298c1217f7fbda40e920242acf044b4aca"
 
   # Only official builds are installed: each browser build inside the zip is signed with the developer's key.
   PUBLIC_KEY = <<~PEM
@@ -26,7 +26,7 @@ class BetterPortalDvhe < Formula
     odie "openssl is needed to check the signature" unless openssl
     (buildpath/"pub.pem").write PUBLIC_KEY
     %w[chrome firefox].each do |b|
-      z = "Better-Portal-DVHE-Alpha-#{b}.zip"
+      z = "Mallow-for-DVHE-#{b}.zip"
       odie "#{z} is missing from the download" unless File.exist?(z) && File.exist?("#{z}.sig")
       system openssl, "base64", "-d", "-A", "-in", "#{z}.sig", "-out", "#{b}.sig.bin"
       unless quiet_system openssl, "dgst", "-sha256", "-verify", "pub.pem", "-signature", "#{b}.sig.bin", z
